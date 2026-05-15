@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Shop Tú</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #e6f7ff; /* nền xanh nhạt dịu mắt */
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    img {width: 100%; border-radius: 8px;}
+    h2 {color: #333;}
+    .price {font-size: 20px; color: #e63946; margin: 10px 0;}
+    form {display: flex; flex-direction: column;}
+    label {margin-top: 10px; font-weight: bold;}
+    input, select, textarea {
+      padding: 8px; margin-top: 5px;
+      border: 1px solid #ccc; border-radius: 4px;
+    }
+    button {
+      margin-top: 15px; padding: 10px;
+      background: #06d6a0; color: white;
+      border: none; border-radius: 4px;
+      cursor: pointer; font-size: 16px;
+    }
+    button:hover {background: #05b384;}
+    .product-block {
+      border: 1px solid #ddd; padding: 10px;
+      margin-top: 15px; border-radius: 6px;
+    }
+    .total {
+      font-size: 18px; font-weight: bold;
+      margin-top: 15px; color: #1d3557;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Áo 3 Lỗ Nữ</h2>
+    <img src="aothun.jpg" alt="Áo 3 lỗ nữ">
+    <p class="price">Giá mỗi sản phẩm: 169.000 VNĐ</p>
+
+    <form onsubmit="submitForm(event)">
+      <!-- Sản phẩm 1 -->
+      <div class="product-block">
+        <h3>Sản phẩm 1</h3>
+
+        <!-- Màu 1 -->
+        <label for="color1a">Màu 1:</label>
+        <select id="color1a" name="color1a">
+          <option value="Đen">Đen</option>
+          <option value="Vàng">Vàng</option>
+          <option value="Xám">Xám</option>
+          <option value="Trắng">Trắng</option>
+        </select>
+        <label for="size1a">Size cho màu 1 (theo cân nặng):</label>
+        <select id="size1a" name="size1a">
+          <option value="S">S (38-49kg)</option>
+          <option value="M">M (51-55kg)</option>
+          <option value="L">L (56-60kg)</option>
+          <option value="XL">XL (61-70kg)</option>
+          <option value="2XL">2XL (71-75kg)</option>
+        </select>
+        <label for="qty1a">Số lượng:</label>
+        <input type="number" id="qty1a" name="qty1a" min="0" value="0" oninput="updateTotal()">
+
+        <!-- Màu 2 xuống dòng -->
+        <br><br>
+        <label for="color1b">Màu 2:</label>
+        <select id="color1b" name="color1b">
+          <option value="Đen">Đen</option>
+          <option value="Vàng">Vàng</option>
+          <option value="Xám">Xám</option>
+          <option value="Trắng">Trắng</option>
+        </select>
+        <label for="size1b">Size cho màu 2 (theo cân nặng):</label>
+        <select id="size1b" name="size1b">
+          <option value="S">S (38-49kg)</option>
+          <option value="M">M (51-55kg)</option>
+          <option value="L">L (56-60kg)</option>
+          <option value="XL">XL (61-70kg)</option>
+          <option value="2XL">2XL (71-75kg)</option>
+        </select>
+        <label for="qty1b">Số lượng:</label>
+        <input type="number" id="qty1b" name="qty1b" min="0" value="0" oninput="updateTotal()">
+      </div>
+
+      <!-- Thông tin khách hàng -->
+      <h3>Thông tin khách hàng</h3>
+      <label for="name">Tên khách hàng:</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="phone">Số điện thoại:</label>
+      <input type="tel" id="phone" name="phone" required>
+
+      <label for="address">Địa chỉ:</label>
+      <textarea id="address" name="address" rows="3" required></textarea>
+
+      <label for="note">Ghi chú:</label>
+      <textarea id="note" name="note" rows="2"></textarea>
+
+      <p class="total">Tổng tiền: <span id="totalPrice">0</span> VNĐ</p>
+
+      <button type="submit">Đặt hàng</button>
+    </form>
+  </div>
+
+  <script>
+    const pricePerItem = 169000; // giá mỗi sản phẩm
+
+    function updateTotal() {
+      const qty1a = parseInt(document.getElementById('qty1a').value) || 0;
+      const qty1b = parseInt(document.getElementById('qty1b').value) || 0;
+      const total = (qty1a + qty1b) * pricePerItem;
+      document.getElementById('totalPrice').textContent = total.toLocaleString();
+    }
+
+    function submitForm(e) {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById('name').value,
+        phone: document.getElementById('phone').value,
+        address: document.getElementById('address').value,
+        color1a: document.getElementById('color1a').value,
+        size1a: document.getElementById('size1a').value,
+        qty1a: document.getElementById('qty1a').value,
+        color1b: document.getElementById('color1b').value,
+        size1b: document.getElementById('size1b').value,
+        qty1b: document.getElementById('qty1b').value,
+        total: document.getElementById('totalPrice').textContent,
+        note: document.getElementById('note').value
+      };
+
+      fetch("https://script.google.com/macros/s/AKfycbwfbY7GGMaUW_1j1ozQI0lbThnJmkBSPGXRJwjLkwiNg-xmZ0sJZdqsEgrqDdLW7DV6/exec", {
+        method: "POST",
+        body: JSON.stringify(data)
+      })
+      .then(res => alert("Đặt hàng thành công!"))
+      .catch(err => alert("Có lỗi xảy ra!"));
+    }
+  </script>
+</body>
+</html>
